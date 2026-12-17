@@ -16,7 +16,7 @@ The source and build inputs are private while hardware testing continues.
 
 ## Use
 
-The v0.1 image is not published yet. When available, write `Ringworm-v0.1.img` as a **raw disk image** to a USB drive. Writing the image erases the drive; copying the `.img` file onto a formatted drive will not work. Insert the written USB drive before powering on an Xbox 360 running dashboard 17559. The console's NAND does not need to be changed.
+Download [`Ringworm-v0.1.img`](https://github.com/Pheeeeenom/Ringworm/releases/download/v0.1/Ringworm-v0.1.img) and write it as a **raw disk image** to a USB drive. Writing the image erases the drive; copying the `.img` file onto a formatted drive will not work. Insert the written USB drive before powering on an Xbox 360 running dashboard 17559. The console's NAND does not need to be changed.
 
 - **Windows:** Use [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/). Select the image and the USB drive, then choose **Write**.
 - **macOS:** Use [balenaEtcher](https://etcher.balena.io/). Choose **Flash from file**, select the USB drive, then flash.
