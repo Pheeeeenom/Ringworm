@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title description">
+  <title id="title">Ringworm: two saved return addresses</title>
+  <desc id="description">An HFS+ root-thread name overwrites a kernel return address and starts ROP. The ROP provisions IPTV keys. A 38-qword RSA operation overwrites a hypervisor return address. A hypervisor stage installs a kernel stub, runs FreeMyXe, and returns XAM to the dashboard.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0L9 4.5 0 9Z" fill="#24724a"/>
+    </marker>
+    <style>
+      .body { font: 18px system-ui, sans-serif; fill: #203128; }
+      .small { font: 15px system-ui, sans-serif; fill: #4b6153; }
+      .heading { font: 700 22px system-ui, sans-serif; fill: #173d29; }
+      .mono { font: 17px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #203128; }
+      .label { font: 700 15px system-ui, sans-serif; fill: #4b6153; letter-spacing: .07em; }
+      .line { stroke: #24724a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="558" rx="18" fill="#f7faf7" stroke="#cbd8ce" stroke-width="2"/>
+  <text x="32" y="40" class="label">17559 BOOT CHAIN</text>
+
+  <rect x="30" y="60" width="540" height="342" rx="12" fill="#ffffff" stroke="#cad9ce" stroke-width="2"/>
+  <text x="54" y="97" class="heading">1  HFS+ kernel overwrite</text>
+  <text x="54" y="128" class="small">303-character catalog root-thread name</text>
+  <rect x="54" y="148" width="348" height="208" rx="8" fill="#f0f5f1" stroke="#b9cfc0"/>
+  <path d="M54 200H402M54 252H402M54 304H402" stroke="#c4d6c9"/>
+  <text x="70" y="181" class="mono">kernel name buffer</text>
+  <text x="70" y="233" class="mono">saved r30 = 0x801A8880</text>
+  <text x="70" y="285" class="mono">saved LR  = 0x800D3850</text>
+  <text x="70" y="337" class="mono">caller frame intact</text>
+  <rect x="54" y="252" width="348" height="52" fill="none" stroke="#24724a" stroke-width="3"/>
+  <text x="426" y="185" class="small">r31 = [r30]</text>
+  <path d="M402 226H454V250" class="line"/>
+  <text x="426" y="281" class="body">kernel ROP</text>
+  <text x="54" y="385" class="small">Copy ends four bytes before the caller frame.</text>
+
+  <path d="M571 230H625" class="line"/>
+  <text x="590" y="211" text-anchor="middle" class="small">ROP</text>
+
+  <rect x="630" y="60" width="540" height="342" rx="12" fill="#ffffff" stroke="#cad9ce" stroke-width="2"/>
+  <text x="654" y="97" class="heading">2  IPTV hypervisor overwrite</text>
+  <text x="654" y="128" class="small">Signed image info admits key IDs 0x103 and 0x104.</text>
+  <rect x="654" y="148" width="362" height="208" rx="8" fill="#f0f5f1" stroke="#b9cfc0"/>
+  <path d="M654 200H1016M654 252H1016M654 304H1016" stroke="#c4d6c9"/>
+  <text x="670" y="181" class="mono">32-qword message buffer</text>
+  <text x="670" y="233" class="mono">RSA key says 38 qwords</text>
+  <text x="670" y="285" class="mono">saved LR = HV stage</text>
+  <text x="670" y="337" class="mono">hypervisor code runs</text>
+  <rect x="654" y="252" width="362" height="52" fill="none" stroke="#b35b36" stroke-width="3"/>
+  <path d="M1030 220V268H1019" class="line"/>
+  <text x="1040" y="192" class="small">RSA write</text>
+  <text x="654" y="385" class="small">CRT fields make the new LR repeatable.</text>
+
+  <path d="M900 405V431H165V451" class="line"/>
+  <rect x="40" y="453" width="250" height="70" rx="9" fill="#e6f1e9" stroke="#a9c8b2"/>
+  <text x="165" y="482" text-anchor="middle" class="body">HV stage copies</text>
+  <text x="165" y="506" text-anchor="middle" class="body">kernel stub</text>
+  <path d="M292 488H333" class="line"/>
+  <rect x="338" y="453" width="250" height="70" rx="9" fill="#e6f1e9" stroke="#a9c8b2"/>
+  <text x="463" y="482" text-anchor="middle" class="body">FreeMyXe patches</text>
+  <text x="463" y="506" text-anchor="middle" class="body">the running system</text>
+  <path d="M590 488H631" class="line"/>
+  <rect x="636" y="453" width="250" height="70" rx="9" fill="#e6f1e9" stroke="#a9c8b2"/>
+  <text x="761" y="495" text-anchor="middle" class="body">XAM resumes</text>
+  <path d="M888 488H929" class="line"/>
+  <rect x="934" y="453" width="226" height="70" rx="9" fill="#d4eadb" stroke="#7fb18c"/>
+  <text x="1047" y="495" text-anchor="middle" class="mono">dash.xex</text>
+</svg>
